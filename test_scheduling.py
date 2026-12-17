@@ -1,5 +1,35 @@
 import pytest
 import scheduling
 
+@pytest.fixture
+def data():
+    performers = [
+        {"id": 1, "name": "Joes band", "genre": "Rock"},
+        {"id": 2, "name": "DJ Kestrel", "genre": "House"}
+    ]
+
+    stages = [
+        {"id": 1, "name": "The Cavern Club", "capacity": 200, "location": "Liverpool"},
+        {"id": 2, "name": "Manchester Arena", "capacity": 23000, "location": "Manchester"}
+    ]
+
+    return performers, stages
 
 
+
+def book(schedule, performer_id, stage_id, start, end
+):
+    scheduling.add_booking(schedule, performers, stages,performer_id, stage_id, "2027-07-01", start, end
+    )
+
+
+
+def test_add_valid_booking(data):
+    performers, stages = data
+    schedule = []
+
+    booking = book(schedule, performers, stages, 1, 1, "14:00", "15:00")
+
+    assert len(schedule) == 1
+    assert booking["performer_id"] == 1
+    assert booking["stage_id"] == 1
