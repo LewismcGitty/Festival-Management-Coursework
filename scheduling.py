@@ -67,3 +67,5 @@ def add_booking(schedule, performers, stages, performer_id, stage_id,date, start
         "start": start,
         "end": end
     })
+
+    return schedule[-1]

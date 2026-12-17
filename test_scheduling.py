@@ -17,9 +17,9 @@ def data():
 
 
 
-def book(schedule, performer_id, stage_id, start, end
-):
-    scheduling.add_booking(schedule, performers, stages,performer_id, stage_id, "2027-07-01", start, end
+def book(schedule, performers, stages, performer_id, stage_id, start, end):
+    return scheduling.add_booking(schedule, performers, 
+        stages, performer_id, stage_id, "2027-07-01", start, end
     )
 
 
