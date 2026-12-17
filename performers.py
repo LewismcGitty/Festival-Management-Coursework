@@ -1,4 +1,3 @@
-
 def find_performer(performers, performer_id):
     for performer in performers:
         if performer["id"] == performer_id:
