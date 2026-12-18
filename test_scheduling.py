@@ -37,7 +37,7 @@ def test_add_valid_booking(data):
 
 
 
-def test_consequtive_bookings(data):
+def test_consecutive_bookings(data):
     performers, stages = data
     schedule = []
 
@@ -67,3 +67,39 @@ def test_double_booking_performer(data):
 
     with pytest.raises(ValueError):
         book(schedule, performers, stages, 1, 2, "14:30", "15:30")
+
+
+
+def test_unknown_stage(data):
+    performers, stages = data
+    schedule = []
+
+    with pytest.raises(ValueError):
+        book(schedule, performers, stages, 1, 9, "14:00", "15:00")
+
+
+def test_unknown_performer(data):
+    performers, stages = data
+    schedule = []
+
+    with pytest.raises(ValueError):
+        book(schedule, performers, stages, 9, 1, "14:00", "15:00")
+
+
+
+def test_time_is_correct(data):
+    performers, stages = data
+    schedule = []
+    book(schedule, performers, stages,1, 1, "11:00", "12:00")
+    book(schedule, performers, stages, 2, 2, "9:00", "10:00")
+    rows = scheduling.view_schedule(schedule, performers, stages)
+    assert rows[0]["performer"] == "Joes band"
+
+
+
+def test_remove(data):
+    performers, stages = data
+    schedule = []
+    book(schedule, performers, stages, 1, 1, "12:00", "13:00")
+    scheduling.remove_booking(schedule, 1)
+    assert schedule == []
