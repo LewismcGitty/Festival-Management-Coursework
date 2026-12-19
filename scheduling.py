@@ -1,6 +1,6 @@
 from datetime import datetime
 
-
+#dependant on stage management, change as needed in future.
 
 def find_record(records, record_id):
     for record in records:
@@ -30,7 +30,7 @@ def conflict(booking, date, start, end):
     )
 
 
-
+                    #may need to change depending on team variables.
 def add_booking(schedule, performers, stages, performer_id, stage_id,date, start, end):
 
     if find_record(performers, performer_id) == None:
@@ -72,6 +72,7 @@ def add_booking(schedule, performers, stages, performer_id, stage_id,date, start
 
 def get_start(row):
     return row["date"] + " " + row["start"]
+
 
 def view_schedule(schedule, performers, stages):
     rows = []   
