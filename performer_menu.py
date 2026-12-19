@@ -5,6 +5,7 @@ import storage
 def run():
     choice = ""
     while choice != "0":
+        print("          Please select an option")
         print("\n1 Add  2 View  3 Update  4 Delete  0 Back")
         choice = input("Choice: ")
         performer_list = storage.load("performers.json")
@@ -48,6 +49,13 @@ def run():
                     storage.save("performers.json", performer_list)
                     print("Performer deleted")
 
+            elif choice == "0":
+                print("Exiting...")
+            
+            else:
+                print("Invalid choice.")
+
+                
         except ValueError as error:
             print("Error:", error)
 

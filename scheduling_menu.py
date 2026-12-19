@@ -1,3 +1,5 @@
+from copy import error
+
 import scheduling
 import storage
 
@@ -5,6 +7,7 @@ import storage
 def run():
     choice = ""
     while choice != "0":
+        print("          Please select an option")
         print("\n 1-Assign 2-View 3-Check_Conflicts 4-Delete 0-Back")
         choice = input("Choice: ")
         schedule = storage.load("schedule.json")
@@ -34,7 +37,7 @@ def run():
             elif choice == "2":
                 for row in scheduling.view_schedule(schedule, performers, stages):
                     print(row["Id"], row["date"], row["start"], row["end"], row["performer"],
-                            row["genre"], " on ", row["stage"], "max capacity",row["Capacity"], row["location"]) #error here to work on, dont forget.
+                            row["genre"], " on ", row["stage"], "max capacity",row["Capacity"], row["location"]) #error here to work on. Run program to find it.
 
 
             elif choice == "3":
@@ -50,6 +53,12 @@ def run():
                 scheduling.remove_booking(schedule, booking_id)
                 storage.save("schedule.json", schedule)
                 print("Booking deleted")
+
+            elif choice == "0":
+                print("Exiting...")
+
+            else:
+             print("Invalid choice.")
 
         except ValueError as error:
             print("Error:", error)
