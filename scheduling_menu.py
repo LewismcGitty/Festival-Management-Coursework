@@ -18,6 +18,7 @@ def run():
                     print(performer["id"], performer["name"], performer["genre"])
                 performer_id = int(input("Performer ID: "))
 
+                #may need to change depending on team variables.
                 for stage in stages:
                     print(stage["id"], stage["name"], stage["capacity"], stage["location"])
                     
@@ -33,15 +34,16 @@ def run():
             elif choice == "2":
                 for row in scheduling.view_schedule(schedule, performers, stages):
                     print(row["Id"], row["date"], row["start"], row["end"], row["performer"],
-                            row["genre"], " on ", row["stage"], "max capacity",row["Capacity"], row["location"])
+                            row["genre"], " on ", row["stage"], "max capacity",row["Capacity"], row["location"]) #error here to work on, dont forget.
 
 
             elif choice == "3":
-                conflict = scheduling.conflict(schedule)
+                conflict = scheduling.conflicts_in_schedule(schedule)
                 for pair in conflict:
                     print("Booking", pair[0], "Conflicts with booting", pair[1])
                 if len(conflict) == 0:
                     print("No conflicts found")
+
 
             elif choice == "4":
                 booking_id = int(input("Booking ID: "))
